@@ -4,11 +4,19 @@
 
 A menu-driven Python program that models delivery locations as a weighted graph and plans deliveries using Dijkstra, BFS/DFS, a Min-Heap priority queue and greedy scheduling.
 
-**Language:** Python 3
-
 ## Problem Statement
 
 A delivery company has to decide which route to take between locations and in what order to serve the pending orders. Doing this by hand is slow and mistakes are easy to make. This project builds a system that finds shortest routes and good delivery schedules using graph and optimization algorithms.
+
+## Objectives
+
+- Represent delivery locations and roads as a weighted graph.
+- Find the shortest route between two locations using Dijkstra's algorithm.
+- Explore the network using BFS and DFS.
+- Manage delivery requests by urgency using a Min-Heap priority queue.
+- Schedule deliveries with a greedy strategy based on priority and distance.
+- Optimize the algorithms and compare run time for different graph sizes.
+- Show the optimized routes and performance results as pictures and charts.
 
 ## Features
 
@@ -23,21 +31,9 @@ A delivery company has to decide which route to take between locations and in wh
 | 7 | Performance analysis |
 | 8 | Exit |
 
-- Case-insensitive names, aliases like `Gurugram` accepted.
-- Handles disconnected networks and loads custom networks from CSV.
-- Full input validation.
-
 ## Data Structures
 
 Adjacency list (graph), `dict`/`set` (hashing), `heapq` (Min-Heap), `deque` (BFS queue), recursion (DFS), lists (routes and schedules).
-
-## Optimization Results
-
-| Algorithm | Before | After | Result at 1000 locations / requests |
-|---|---|---|---|
-| Dijkstra | O(V^2 + E) | O((V + E) log V) | 36.12 ms -> 1.02 ms |
-| BFS | O(V^2 + E) | O(V + E) | 24.01 ms -> 0.28 ms |
-| Greedy scheduling | O(n^2) | O(n log n) | 161.6x faster |
 
 ## Project Structure
 
@@ -45,7 +41,6 @@ Adjacency list (graph), `dict`/`set` (hashing), `heapq` (Min-Heap), `deque` (BFS
 Source_Code/   main.py, graph.py, shortest_path.py, graph_traversal.py,
                delivery_scheduler.py, performance.py, scalability_test.py, visualization.py
 test_data/     default_network.csv, deliveries.csv, disconnected_network.csv, invalid_rows_network.csv
-tests/         test_cases.py
 output/        route maps, charts, output_trace.txt
 ```
 
@@ -55,13 +50,13 @@ output/        route maps, charts, output_trace.txt
 pip install matplotlib
 cd Source_Code
 python main.py
-python main.py --network ../test_data/disconnected_network.csv   # custom network
-python -m unittest tests/test_cases.py -v                        # run tests
 ```
 
-## Testing
+To load a custom network from a CSV file:
 
-20 documented test cases (valid, invalid, boundary, disconnected, graph size). All 28 automated unit tests pass.
+```bash
+python main.py --network ../test_data/disconnected_network.csv
+```
 
 ## Limitations and Future Scope
 
